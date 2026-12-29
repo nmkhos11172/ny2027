@@ -285,11 +285,20 @@ window.GameData = {
     return list[Math.floor(Math.random() * list.length)];
   },
 
+  GIVER_IDS: ['c10', 'c09'],
+
+  pickGiverCharacter(preferredId) {
+    if (preferredId && this.GIVER_IDS.includes(preferredId)) {
+      return this.getCharacterById(preferredId);
+    }
+    const id = this.GIVER_IDS[Math.floor(Math.random() * this.GIVER_IDS.length)];
+    return this.getCharacterById(id) || this.CHARACTERS[9];
+  },
+
   pickFrom(cardConfig) {
     if (cardConfig && cardConfig.from && cardConfig.from.trim()) {
       return `จาก ${cardConfig.from.trim()} 💝`;
     }
-    const toneObj = this.TONES[cardConfig?.tone] || this.TONES.friend;
-    return toneObj.defaultFrom;
+    return 'จาก น้องอั้นคนดีคนเดิม 💝';
   },
 };

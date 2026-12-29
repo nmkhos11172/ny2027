@@ -683,29 +683,32 @@ window.MiniGames = (function () {
       GameAudio.fanfare();
       FestiveFX.burstCenter(60);
 
+      const finalScore = score;
       const cheerElf = preferredChar || GameData.pickRandomCharacter();
       let rank = '😂 ผู้รอดชีวิตแบบฉิวเฉียด (เน้นพักผ่อน)';
       let extra = `${cheerElf.name} ส่งกำลังใจให้! ปี 2027 จะใจดีกับคุณแน่นอน!`;
-      if (score >= 110) {
+      if (finalScore >= 110) {
         rank = '🏆 เทพเจ้าปัดรังควานปี 2027!';
-        extra = `ทำได้ถึง ${score} แต้ม! ${cheerElf.name} ขอยกนิ้วให้ ปีนี้ปังแน่นอน!`;
-      } else if (score >= 60) {
+        extra = `ทำได้ถึง ${finalScore} แต้ม! ${cheerElf.name} ขอยกนิ้วให้ ปีนี้ปังแน่นอน!`;
+      } else if (finalScore >= 60) {
         rank = '🔥 สายสตรองตัวตึงปี 2027!';
-        extra = `กวาดความซวยไปได้ ${score} แต้ม! ${hitElves > 0 ? `(แอบเผลอตบเพื่อนไป ${hitElves} ที 😂)` : 'มือแม่นมาก ไม่โดนเพื่อนเลย!'}`;
+        extra = `กวาดความซวยไปได้ ${finalScore} แต้ม! ${hitElves > 0 ? `(แอบเผลอตบเพื่อนไป ${hitElves} ที 😂)` : 'มือแม่นมาก ไม่โดนเพื่อนเลย!'}`;
       }
 
-      speech.innerHTML = `⏰ หมดเวลา! ได้ <strong>${score} คะแนน</strong><br/>${rank}`;
-      startBtn.hidden = false;
-      startBtn.className = 'btn btn-gold btn-lg';
-      startBtn.textContent = '🎉 เปิดการ์ดอวยพรปีใหม่ 2027!';
-      startBtn.onclick = () => {
+      speech.innerHTML = `⏰ หมดเวลา! ได้ <strong>${finalScore} คะแนน</strong><br/>${rank}`;
+      const finishBtn = startBtn.cloneNode(true);
+      finishBtn.hidden = false;
+      finishBtn.className = 'btn btn-gold btn-lg';
+      finishBtn.textContent = '🎉 เปิดการ์ดอวยพรปีใหม่ 2027!';
+      startBtn.replaceWith(finishBtn);
+      finishBtn.addEventListener('click', () => {
         onComplete({
           icon: '💥',
           featuredChar: cheerElf,
-          resultTag: `${rank} (${score} แต้ม)`,
+          resultTag: `${rank} (${finalScore} แต้ม)`,
           extra,
         });
-      };
+      });
     }
 
     startBtn.addEventListener('click', () => {

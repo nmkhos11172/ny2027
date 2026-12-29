@@ -79,12 +79,12 @@ window.CreatorStudio = (function () {
     els.prevSubtitle.textContent = meta.subtitle;
     els.prevMeta.textContent = meta.meta;
 
-    const charObj = cfg.charId ? GameData.getCharacterById(cfg.charId) : null;
+    const charObj = GameData.pickGiverCharacter(cfg.charId);
     if (charObj) {
       els.prevElfWrap.hidden = false;
       els.prevElfImg.src = charObj.img;
       els.prevElfImg.alt = charObj.name;
-      els.prevElfName.textContent = charObj.name;
+      els.prevElfName.textContent = `🎁 ${charObj.name}`;
     } else {
       els.prevElfWrap.hidden = true;
     }
@@ -103,7 +103,7 @@ window.CreatorStudio = (function () {
     const cfg = readForm();
     const url = buildShareUrl(cfg);
     const meta = getTagMeta(cfg.game, cfg);
-    const charObj = cfg.charId ? GameData.getCharacterById(cfg.charId) : null;
+    const charObj = GameData.pickGiverCharacter(cfg.charId);
 
     const c = document.createElement('canvas');
     c.width = 680;
@@ -198,15 +198,15 @@ window.CreatorStudio = (function () {
       mode === 'all5'
         ? [...GameData.GAMES.map((g) => g.id), 'hub']
         : [cfg.game];
+    const giverPool = GameData.GIVER_IDS.map((id) => GameData.getCharacterById(id)).filter(Boolean);
     const selectedChar = cfg.charId ? GameData.getCharacterById(cfg.charId) : null;
-    const randomPool = GameData.pickRandomCharacters(items.length);
 
     const cardsHtml = items
       .map((gid, idx) => {
         const url = buildShareUrl(cfg, gid);
         const meta = getTagMeta(gid, cfg);
         const imgSrc = MiniQR.toDataURL(url, { size: 280, quiet: 3 });
-        const elf = selectedChar || randomPool[idx];
+        const elf = selectedChar || giverPool[idx % giverPool.length];
         const elfHtml = elf
           ? `<div class="print-tag-elf"><img src="${elf.img}" alt="${escapeHtml(elf.name)}" /><span>${escapeHtml(elf.name)}</span></div>`
           : '';
@@ -271,13 +271,18 @@ window.CreatorStudio = (function () {
     els.qrCanvas = document.getElementById('preview-qr-canvas');
     els.qrStatus = document.getElementById('qr-status-pill');
 
-    // Populate 18 team characters dropdown
-    GameData.CHARACTERS.forEach((ch) => {
+    // Populate giver options (น้องอั้นคนดีคนเดิม / น้องอั้น)
+    GameData.GIVER_IDS.forEach((id) => {
+      const ch = GameData.getCharacterById(id);
+      if (!ch) return;
       const opt = document.createElement('option');
       opt.value = ch.id;
-      opt.textContent = `🧝 ${ch.name}`;
+      opt.textContent = `🎁 ${ch.name}`;
       els.char.appendChild(opt);
     });
+    if (!els.from.value) {
+      els.from.value = 'น้องอั้นคนดีคนเดิม';
+    }
 
     const defaultBase = getDefaultBaseUrl();
     els.baseUrl.value = defaultBase;

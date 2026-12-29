@@ -148,12 +148,10 @@
       return;
     }
     activeGameId = gameId;
-    const introElf =
-      (activeCardConfig.charId && GameData.getCharacterById(activeCardConfig.charId)) ||
-      GameData.pickRandomCharacter();
+    const introElf = GameData.pickGiverCharacter(activeCardConfig.charId);
     document.getElementById('intro-char-img').src = introElf.img;
     document.getElementById('intro-char-img').alt = introElf.name;
-    document.getElementById('intro-char-name').textContent = `${g.emoji} ${introElf.name}`;
+    document.getElementById('intro-char-name').textContent = `🎁 ${introElf.name}`;
     document.getElementById('intro-to').textContent = activeCardConfig.to
       ? `ส่งถึงคุณ ${activeCardConfig.to} 💌`
       : 'ส่งถึงเจ้าของกล่องของขวัญใบนี้ 💌';
@@ -161,7 +159,7 @@
     document.getElementById('intro-game-desc').textContent = g.desc;
     document.getElementById('intro-from').textContent = activeCardConfig.from
       ? `จาก ${activeCardConfig.from}`
-      : '';
+      : `จาก ${introElf.name} 💝`;
     showScreen('intro');
   }
 
@@ -172,30 +170,26 @@
     document.getElementById('game-title').textContent = `${g.emoji} ${g.title}`;
     showScreen('game');
 
-    const preferredChar = activeCardConfig.charId
-      ? GameData.getCharacterById(activeCardConfig.charId)
-      : null;
-
     MiniGames.launch(
       g.id,
       gameStage,
       (result) => {
         showFinale(result);
       },
-      preferredChar
+      null
     );
   }
 
   function showFinale(result) {
     const wishText = GameData.pickWish(activeCardConfig);
-    const fromText = GameData.pickFrom(activeCardConfig);
+    const giverChar = GameData.pickGiverCharacter(activeCardConfig.charId);
+    const fromText = activeCardConfig.from
+      ? `จาก ${activeCardConfig.from.trim()} 💝`
+      : `จาก ${giverChar.name} 💝`;
     const toTitle = activeCardConfig.to
       ? `สวัสดีปีใหม่ 2027 นะคุณ ${activeCardConfig.to}!`
       : 'สวัสดีปีใหม่ 2027!';
-    const featuredChar =
-      result.featuredChar ||
-      (activeCardConfig.charId && GameData.getCharacterById(activeCardConfig.charId)) ||
-      GameData.pickRandomCharacter();
+    const featuredChar = giverChar;
 
     lastFinalePayload = {
       icon: result.icon || '🎉',
@@ -215,7 +209,7 @@
       iconEl.hidden = true;
       document.getElementById('finale-char-img').src = featuredChar.img;
       document.getElementById('finale-char-img').alt = featuredChar.name;
-      document.getElementById('finale-char-name').textContent = `🧝 ${featuredChar.name}`;
+      document.getElementById('finale-char-name').textContent = `🎁 ${featuredChar.name}`;
     } else {
       charWrap.hidden = true;
       iconEl.hidden = false;
@@ -301,7 +295,7 @@
       ctx.fill();
       ctx.fillStyle = '#FFE28A';
       ctx.font = '700 20px Kanit, Prompt, sans-serif';
-      ctx.fillText(`🧝 ${p.featuredChar.name}`, 360, 335);
+      ctx.fillText(`🎁 ${p.featuredChar.name}`, 360, 335);
       yCursor = 384;
     } else {
       ctx.font = '76px sans-serif';
