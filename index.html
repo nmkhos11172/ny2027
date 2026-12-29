@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#C81E35" />
+  <title>🎁 การ์ดเกมส์ปีใหม่ 2027 — สแกนก่อนเปิดกล่อง!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Global Fireworks & Confetti Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Mobile-First App Shell -->
+  <div id="app" class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar" id="topbar">
+      <button class="icon-btn" id="btn-home" title="กลับหน้าเลือกเกม" aria-label="กลับหน้าหลัก" hidden>
+        🏠
+      </button>
+      <div class="topbar-brand" id="topbar-title">
+        <span class="badge-2027">2027</span>
+        <span>การ์ดเกมส์ปีใหม่</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btn-creator-top" title="สร้าง QR ติดกล่องของขวัญ" aria-label="สร้าง QR ติดกล่องของขวัญ">
+          🖨️
+        </button>
+        <button class="icon-btn" id="btn-sound" title="เปิด/ปิดเสียง" aria-label="เปิด/ปิดเสียง">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: HUB (เลือกเล่นทั้ง 5 เกม) -->
+    <main id="screen-hub" class="screen active">
+      <section class="hero-card">
+        <div class="hero-sparkles">✨ 🎊 🎆</div>
+        <div class="hero-pill" id="hub-greeting-pill">สวัสดีปีใหม่ 2027!</div>
+        <h1 class="hero-title">กล่องของขวัญนี้<br /><span>มีเกมส์ซ่อนอยู่!</span></h1>
+        <p class="hero-sub" id="hub-sub">
+          เลือก 1 เกมด้านล่าง (หรือสุ่มเลย!) เพื่อปลดล็อคคำอวยพรและเซอร์ไพรส์ปีใหม่ 🎁
+        </p>
+        <div class="hero-cta-row">
+          <button class="btn btn-gold btn-lg" id="btn-random-game">
+            🎲 สุ่มเกมให้หน่อย!
+          </button>
+        </div>
+      </section>
+
+      <section class="hub-section">
+        <div class="section-header">
+          <h2>🧝 แก๊งเอลฟ์ปีใหม่ 2027</h2>
+          <span class="section-hint">แตะทักทายได้นะ!</span>
+        </div>
+        <div id="elf-parade" class="elf-parade"></div>
+      </section>
+
+      <section class="hub-section">
+        <div class="section-header">
+          <h2>🕹️ เลือกเกมส์สายฮา (5 เกม)</h2>
+          <span class="section-hint">แตะเพื่อเล่นทันที</span>
+        </div>
+        <div id="game-grid" class="game-grid"></div>
+      </section>
+
+      <section class="creator-banner">
+        <div class="creator-banner-text">
+          <h3>🖨️ อยากทำ QR Code แปะกล่องของขวัญ?</h3>
+          <p>ใส่ชื่อเพื่อน + คำอวยพรส่วนตัว แล้วปริ้นท์ป้ายครบทั้ง 5 เกมให้ทุกคนเลือกสแกนได้เลย!</p>
+        </div>
+        <button class="btn btn-dark" id="btn-open-creator">
+          สร้างป้าย QR ติดกล่อง ✨
+        </button>
+      </section>
+    </main>
+
+    <!-- SCREEN 2: GIFT INTRO (ซองต้อนรับเมื่อสแกน QR เฉพาะเกม) -->
+    <main id="screen-intro" class="screen">
+      <div class="envelope-card">
+        <div class="envelope-ribbon">🎁 มีของขวัญปีใหม่ 2027!</div>
+        <div class="envelope-char-wrap" id="intro-char-wrap">
+          <img id="intro-char-img" class="char-img-lg" src="" alt="" />
+          <div class="char-name-badge" id="intro-char-name"></div>
+        </div>
+        <div class="envelope-to" id="intro-to">ส่งถึงคุณคนพิเศษ</div>
+        <h1 class="envelope-title" id="intro-game-title">กล่องของขวัญเจ้าปัญหา</h1>
+        <p class="envelope-desc" id="intro-game-desc">ผ่านด่านสุดกวนเพื่อเปิดรับคำอวยพรปีใหม่ 2027!</p>
+        <div class="envelope-from" id="intro-from"></div>
+        <button class="btn btn-gold btn-lg btn-pulse" id="btn-start-scanned-game">
+          🚀 เริ่มเล่นเลย!
+        </button>
+        <button class="btn-link" id="btn-intro-see-all">
+          ดูเกมส์ทั้งหมดทั้ง 5 เกม →
+        </button>
+      </div>
+    </main>
+
+    <!-- SCREEN 3: GAME ARENA (พื้นที่เล่นของแต่ละเกม) -->
+    <main id="screen-game" class="screen">
+      <div class="game-header-bar">
+        <div>
+          <div class="game-kicker" id="game-kicker">เกมส์ที่ 1/5</div>
+          <h2 class="game-title" id="game-title">ชื่อเกม</h2>
+        </div>
+        <button class="btn btn-sm btn-ghost" id="btn-restart-game">🔁 เริ่มใหม่</button>
+      </div>
+      <div id="game-stage" class="game-stage"></div>
+    </main>
+
+    <!-- SCREEN 4: FINALE GREETING CARD (การ์ดอวยพรตอนจบ) -->
+    <main id="screen-finale" class="screen">
+      <div class="finale-card" id="finale-card-visual">
+        <div class="finale-badge">🎆 HAPPY NEW YEAR 2027 🎆</div>
+        <div class="finale-char-wrap" id="finale-char-wrap" hidden>
+          <img id="finale-char-img" class="char-img-md" src="" alt="" />
+          <div class="char-name-badge" id="finale-char-name"></div>
+        </div>
+        <div class="finale-icon" id="finale-icon">🎉</div>
+        <div class="finale-result-tag" id="finale-result-tag" hidden></div>
+        <div class="finale-to" id="finale-to">สวัสดีปีใหม่ 2027!</div>
+        <div class="finale-wish" id="finale-wish">
+          ขอให้ปี 2027 มีแต่เรื่องดีๆ เงินไหลมาเทมา สุขภาพแข็งแรง ยิ้มกว้างๆ ตลอดทั้งปีนะ!
+        </div>
+        <div class="finale-extra" id="finale-extra" hidden></div>
+
+        <!-- Redeemable Coupon -->
+        <div class="coupon-box" id="coupon-box" hidden>
+          <div class="coupon-label">🎟️ คูปองพิเศษแถมท้ายกล่อง</div>
+          <div class="coupon-text" id="coupon-text"></div>
+          <button class="btn btn-sm btn-gold" id="btn-claim-coupon">
+            กดรับสิทธิ์คูปองนี้!
+          </button>
+          <div class="coupon-stamp" id="coupon-stamp" hidden>รับสิทธิ์แล้ว! แคปจอทวงเลย</div>
+        </div>
+
+        <div class="finale-from" id="finale-from">ด้วยรักและความปั่น 💝</div>
+      </div>
+
+      <div class="finale-actions">
+        <button class="btn btn-gold btn-lg" id="btn-save-card-img">
+          📸 เซฟการ์ดเป็นรูป (ลง Story)
+        </button>
+        <div class="finale-actions-row">
+          <button class="btn btn-outline" id="btn-finale-replay">🔁 เล่นอีกรอบ</button>
+          <button class="btn btn-dark" id="btn-finale-hub">🕹️ เล่นเกมอื่น</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- SCREEN 5: CREATOR STUDIO (สร้างการ์ด & QR ติดกล่อง) -->
+    <main id="screen-creator" class="screen">
+      <div class="creator-head">
+        <h2>🖨️ สร้างป้าย QR ติดกล่องของขวัญ</h2>
+        <p>สร้างลิงก์ + QR Code แบบไม่ต้องใช้เซิร์ฟเวอร์ ข้อมูลฝังอยู่ในลิงก์เลย!</p>
+      </div>
+
+      <div class="creator-card">
+        <div class="form-group">
+          <label for="c-base-url">🌐 ลิงก์เว็บที่อัปโหลดแล้ว (Base URL)</label>
+          <input type="url" id="c-base-url" placeholder="เช่น https://yourname.github.io/ny2027/" />
+          <small class="form-hint" id="c-url-hint">
+            *หากเปิดจากไฟล์ในเครื่อง (file://) ให้ใส่ลิงก์เว็บที่โฮสต์จริงก่อนปริ้นท์ เพื่อให้มือถือสแกนเปิดได้
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="c-game">🕹️ เลือกเกมสำหรับ QR นี้</label>
+          <select id="c-game">
+            <option value="hub">🎪 รวมมิตรทั้ง 5 เกม (ให้คนรับเลือกเอง)</option>
+            <option value="box">🎁 เกม 1: กล่องของขวัญเจ้าปัญหา (แกล้งก่อนให้พร)</option>
+            <option value="wheel">🎰 เกม 2: วงล้อล็อคมง 2027 (จังหวะซิทคอม)</option>
+            <option value="whack">💥 เกม 3: ตบความซวยปี 2026 ทิ้ง (15 วิ)</option>
+            <option value="fortune">🧧 เกม 4: เซียมซีสายปั่น (เขย่ามือถือจริง)</option>
+            <option value="scratch">🎟️ เกม 5: หวยขูดลุ้นพร (ขูดหลอก 2 ชั้น)</option>
+          </select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="c-to">👤 ชื่อผู้รับ (เว้นว่างได้)</label>
+            <input type="text" id="c-to" maxlength="32" placeholder="เช่น ไอซ์, พี่มิน" />
+          </div>
+          <div class="form-group">
+            <label for="c-from">✍️ ชื่อคนให้</label>
+            <input type="text" id="c-from" maxlength="32" placeholder="เช่น บอส, ทีมงาน" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="c-char">🧝 เอลฟ์ประจำการ์ด (จากแก๊ง 18 คน)</label>
+          <select id="c-char">
+            <option value="">🎲 สุ่มเอลฟ์จากทั้ง 18 คน</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="c-tone">🎭 โทนความกวน / กลุ่มผู้รับ</label>
+          <select id="c-tone">
+            <option value="friend">🤣 เพื่อนสนิทสายแกง (กวนโอ๊ยสุด)</option>
+            <option value="coworker">💼 เพื่อนร่วมงาน (ฮาแบบสุภาพ ถูกใจมนุษย์ออฟฟิศ)</option>
+            <option value="family">🏡 ครอบครัว / ผู้ใหญ่ (อบอุ่น ปนน่ารัก)</option>
+            <option value="partner">💖 แฟน / คนพิเศษ (กวนนิดๆ หวานหนักๆ)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="c-wish">💌 คำอวยพรส่วนตัว (เว้นว่าง = สุ่มคำอวยพรสุดฮาให้)</label>
+          <textarea id="c-wish" rows="3" maxlength="200" placeholder="พิมพ์คำอวยพรที่อยากบอก..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="c-coupon">🎟️ คูปองแถมท้าย (ไม่ใส่ก็ได้)</label>
+          <input type="text" id="c-coupon" maxlength="60" placeholder="เช่น คูปองเลี้ยงชาบู 1 มื้อ / กาแฟ 1 แก้ว" />
+          <div class="chip-row" id="coupon-presets">
+            <button type="button" class="chip" data-coupon="เลี้ยงชาบู 1 มื้อ (ห้ามบิด!)">🍲 เลี้ยงชาบู</button>
+            <button type="button" class="chip" data-coupon="เลี้ยงกาแฟ/ชานม 1 แก้ว">☕ เลี้ยงกาแฟ</button>
+            <button type="button" class="chip" data-coupon="สิทธิพิเศษ ห้ามงอน 1 ครั้ง">🕊️ ห้ามงอน</button>
+            <button type="button" class="chip" data-coupon="กอดแน่นๆ ฟรีตลอดปี 2027">🤗 กอดฟรี</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Gift Tag Preview -->
+      <div class="tag-preview-wrap">
+        <div class="section-header">
+          <h3>🏷️ ตัวอย่างป้ายติดกล่องของขวัญ</h3>
+          <span class="section-hint" id="qr-status-pill">พร้อมสแกน</span>
+        </div>
+
+        <div class="gift-tag-preview" id="gift-tag-preview">
+          <div class="tag-hole" aria-hidden="true"></div>
+          <div class="tag-badge">HAPPY NEW YEAR 2027</div>
+          <div class="tag-elf-mini" id="prev-elf-wrap" hidden>
+            <img id="prev-elf-img" src="" alt="" />
+            <span id="prev-elf-name"></span>
+          </div>
+          <div class="tag-title" id="prev-title">🎪 รวมมิตรเกมส์ปีใหม่ 2027</div>
+          <div class="tag-subtitle" id="prev-subtitle">สแกนก่อนเปิดกล่องของขวัญ! 🎁</div>
+          <div class="tag-qr-frame">
+            <canvas id="preview-qr-canvas" width="220" height="220"></canvas>
+          </div>
+          <div class="tag-meta" id="prev-meta">ถึง: __________________ &nbsp; จาก: __________________</div>
+        </div>
+
+        <div class="creator-btn-stack">
+          <div class="finale-actions-row">
+            <button class="btn btn-gold" id="btn-download-tag">📥 โหลดป้ายนี้ (PNG)</button>
+            <button class="btn btn-dark" id="btn-test-link">▶️ ทดลองเล่นลิงก์นี้</button>
+          </div>
+          <button class="btn btn-crimson btn-lg" id="btn-print-all-5">
+            🖨️ ปริ้นท์แผ่นรวม 5 ป้าย 5 เกม (ให้ทุกคนเลือกสแกน!)
+          </button>
+          <div class="finale-actions-row">
+            <button class="btn btn-outline" id="btn-print-single">🖨️ ปริ้นท์เฉพาะป้ายนี้</button>
+            <button class="btn btn-outline" id="btn-copy-link">📋 คัดลอกลิงก์</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Print-only Area (Cuttable Gift Tags) -->
+  <section id="print-area" class="print-area" aria-hidden="true"></section>
+
+  <!-- Scripts (Zero-build classic scripts: works on file:// and any static host!) -->
+  <script src="js/qrcode.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/creator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
